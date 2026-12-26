@@ -68,7 +68,7 @@ int CodePrePatch(YYTKCodeEvent* codeEvent, void* p_rawCCAttr)
 
     if (ccAttr->call == OriginalCall::CANCELLED) // If you only want to run this post-patch when the original code was run
     {
-        Misc::Print("Error: this plugin needs the original event to be called!");
+        Misc::Print("Error: this plugin needs the original event to be called!", CLR_RED);
         return YYTK_OK;
     }
 
@@ -250,7 +250,6 @@ void InstallPatches()
 	{
 		LHCore::pInstallPostPatch(CodePostPatch);
         LHCore::pInstallPrePatch(CodePrePatch);
-        Misc::Print("Installed patch method(s)", CLR_GREEN);
 	}
 
 
