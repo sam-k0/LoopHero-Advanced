@@ -40,6 +40,16 @@ jobs:
           name: LHAdvanced
           path: ${{ steps.dll.outputs.path }}
 
+      - name: Pack assets
+        shell: pwsh
+        run: Compress-Archive -Path resources/Assets, resources/local -DestinationPath Assets.zip
+
+      - name: Upload assets artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Assets
+          path: Assets.zip
+
   release:
     name: Create release
     needs: build
@@ -57,6 +67,12 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: LHAdvanced
+          path: release
+
+      - name: Download assets artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: Assets
           path: release
 
       - name: Create release
@@ -79,4 +95,5 @@ jobs:
             --title "Release ${DATE}" \
             --notes "Automated build of LHAdvanced for commit ${VERSION:0:7}" \
             --latest \
-            "release/LHAdvanced.dll"
+            "release/LHAdvanced.dll" \
+            "release/Assets.zip"
