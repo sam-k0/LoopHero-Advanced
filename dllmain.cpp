@@ -202,11 +202,6 @@ int CodePostPatch(YYTKCodeEvent* codeEvent, void* p_rawCCAttr)
         PinFilter::OnTextButtonTextReset(selfInst);
     }
 
-    if (strcmp(codeObj->i_pName, "gml_Object_o_text_button_Draw_0") == 0)
-    {
-        PinFilter::OnTextButtonDrawn(selfInst);
-    }
-
     if (strcmp(codeObj->i_pName, "gml_Object_o_camp_equipmenu_sort_Other_10") == 0)
     {
         SupplySort::OnSortPressed();
@@ -274,9 +269,10 @@ void InstallPatches()
     PinFilter::LoadConfig();
 
     // load assets
-	g_LanguageButtonPolishSpriteRef = Assets::AddSprite("Advanced\\flag_pol.png", 3, true, false, 0, 0);
-    g_LanguageButtonThaiSpriteRef = Assets::AddSprite("Advanced\\flag_tha.png", 3, true, false, 0, 0);
-    g_LanguageButtonVietnameseSpriteRef = Assets::AddSprite("Advanced\\flag_vie.png", 3, true, false, 0, 0);
+	g_LanguageButtonPolishSpriteRef = Assets::AddSprite("flag_pol.png", 3, true, false, 0, 0);
+    g_LanguageButtonThaiSpriteRef = Assets::AddSprite("flag_tha.png", 3, true, false, 0, 0);
+    g_LanguageButtonVietnameseSpriteRef = Assets::AddSprite("flag_vie.png", 3, true, false, 0, 0);
+    PinFilter::g_ButtonSprite = Assets::AddSprite("filter_button.png", 3, false, false, -1, 0);
 
 }
 

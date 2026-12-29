@@ -3,6 +3,8 @@
 
 // Auto-pins fresh drops of the item types selected in a menu opened from a button in the equipment grid
 namespace PinFilter {
+    inline double g_ButtonSprite = -1.; // loaded in InstallPatches
+
     void LoadConfig();
 
     // Pre patch, returning true cancels the original event
@@ -15,7 +17,6 @@ namespace PinFilter {
     void OnButtonPressed(CInstance* inst);
     void OnTextButtonCreated(CInstance* inst);
     void OnTextButtonTextReset(CInstance* inst);
-    void OnTextButtonDrawn(CInstance* inst);
     void OnCheckboxStepBegin(CInstance* inst);
     void OnCheckboxStepEnd(CInstance* inst);
     void OnCheckboxDraw(CInstance* inst);

@@ -36,13 +36,7 @@ namespace PinFilter {
     static double g_FreeCellX = 608.;
     static double g_FreeCellY = 27.;
     static const char* MenuTitle = "Filter";
-    // assembling the filter button at runtime
-    static constexpr double ButtonSize = 25.;      // s_expsquarebutton, origin -1,0, frames normal/hover/pressed
-    static constexpr double IconSourceX = 7.;
-    static constexpr double IconSourceY = 6.;
-    static constexpr double IconCropSize = 14.;
-    static constexpr double IconSize = 13.;
-    static double g_IconSprite = -1.;
+    static constexpr double ButtonSize = 25.;      // filter_button.png, origin -1,0, frames normal/hover/pressed
     static constexpr double HiddenPos = -1000.; // invisible instances still get mouse events
     static constexpr double RoomWidth = 640.;
     static constexpr double RoomHeight = 360.;
@@ -202,7 +196,7 @@ namespace PinFilter {
         g_ButtonRef = Binds::CallBuiltinA("instance_create_depth", { HiddenPos, HiddenPos, -15000., (double)LHObjectEnum::o_text_button });
         g_CreatingButton = false;
         Binds::SetVariable(g_ButtonRef, "click_event", -1.); // o_base_button runs event_perform(ev_other, click_event) on press
-        Binds::SetVariable(g_ButtonRef, "sprite_index", (double)LHSpriteEnum::s_expsquarebutton);
+        Binds::SetVariable(g_ButtonRef, "sprite_index", g_ButtonSprite >= 0 ? g_ButtonSprite : (double)LHSpriteEnum::s_expsquarebutton);
         Binds::SetVariable(g_ButtonRef, "visible", false);
     }
 
@@ -238,7 +232,7 @@ namespace PinFilter {
     }
 
     // o_text_button_Alarm_6 fetches its text via __texts_all(text_type, text_key), then runs Alarm_7 which
-    // lays out `text` for drawing. Clear it (the lock icon is drawn instead) and redo the layout.
+    // lays out `text` for drawing. Clear it (the icon is part of the sprite) and redo the layout.
     void ApplyButtonLabel(CInstance* button)
     {
         Binds::SetVariable(double(button->i_id), "text", "");
@@ -258,33 +252,6 @@ namespace PinFilter {
     {
         if (IsButton(inst))
             ApplyButtonLabel(inst);
-    }
-
-    // Needs a draw event, surfaces can't be drawn to from the plugin thread
-    void CreateIconSprite()
-    {
-        double surface = Binds::CallBuiltinA("surface_create", { IconCropSize, IconCropSize });
-        Binds::CallBuiltinA("surface_set_target", { surface });
-        Binds::CallBuiltinA("draw_clear_alpha", { 0., 0. });
-        Binds::CallBuiltinA("draw_sprite_part_ext", { (double)LHSpriteEnum::s_equipmenu, 0., IconSourceX, IconSourceY, IconCropSize, IconCropSize,
-            0., 0., 1., 1., 16777215., 1. });
-        Binds::CallBuiltinA("surface_reset_target", {});
-        g_IconSprite = Binds::CallBuiltinA("sprite_create_from_surface", { surface, 0., 0., IconCropSize, IconCropSize, true, false, 0., 0. });
-        Binds::CallBuiltinA("surface_free", { surface });
-    }
-
-    // Post gml_Object_o_text_button_Draw_0
-    void OnTextButtonDrawn(CInstance* inst)
-    {
-        if (!IsButton(inst) || !g_ButtonShown)
-            return;
-
-        if (g_IconSprite < 0)
-            CreateIconSprite();
-
-        double iconX = g_ButtonX + 1. + std::floor((ButtonSize - IconSize) / 2) - 1.;
-        double iconY = g_ButtonY + std::floor((ButtonSize - IconSize) / 2);
-        Binds::CallBuiltinA("draw_sprite", { g_IconSprite, 0., iconX, iconY });
     }
 
     // Post gml_Object_o_base_button_Mouse_4
